@@ -1,25 +1,39 @@
+import React from "react";
 import logo from './logo.svg';
 import './App.css';
+import UserTable from './components/UserTable';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const users = [
+    {
+      id: 1,
+      name: "Оля",
+      age: 20,
+      city: "Киев",
+    },
+    {
+      id: 2,
+      name: "Игорь",
+      age: 30,
+      city: "Одесса"
+    },
+    {
+      id: 3,
+      name: "Лена",
+      age: 25,
+      city: "Львов"
+    }
+  ];
+
+  const formatAge = (age) => {
+    return `${age} лет`;
+  };
+return (
+  <div>
+    <h2>Таблица пользователей</h2>
+    <UserTable users = {users} formatAge = {formatAge}/>
+  </div>
+);
 }
 
 export default App;
